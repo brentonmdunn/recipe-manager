@@ -1,0 +1,53 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Recipe manager"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "sqlalchemy[asyncio]>=2.0.0",
+    "aiosqlite>=0.20.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "bcrypt>=4.0.0",
+    "python-jose[cryptography]>=3.3.0",
+    "python-multipart>=0.0.9",
+    "httpx>=0.27.0",
+    "ingredient-parser-nlp>=2.6.0",
+    "recipe-scrapers>=15.11.0",
+]
+
+[dependency-groups]
+dev = [
+    "invoke>=3.0.3",
+    "ruff>=0.15.10",
+]
+
+[tool.ruff]
+extend-exclude = ["tasks.py"]
+
+[tool.ruff.lint]
+# "I" = isort (import sorting)
+# "E", "F" = default flake8/pyflakes
+# "UP" = pyupgrade (keeps code modern)
+# "B" = bugbear (finds common logic flaws)
+# "T20" = flake8-print (stops you from leaving print statements in prod)
+# "ANN" = type annotations (helpful for FastAPI)
+select = ["E", "F", "I", "UP", "B", "T20", "ANN"]
+
+ignore = [
+    "ANN101", # Missing type annotation for 'self' (redundant)
+    "ANN102", # Missing type annotation for 'cls' (redundant)
+    "B008",   # Do not perform function call in argument defaults (breaks FastAPI Depends)
+    "D",      # Ignore docstring requirements for now (good for speed)
+]
+
+[tool.ruff.lint.isort]
+# Groups imports: Stdlib, Third-party, then Local (FastAPI style)
+known-first-party = ["backend"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

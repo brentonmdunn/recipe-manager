@@ -1,0 +1,35 @@
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env", env_file_encoding="utf-8", extra="ignore"
+    )
+
+    database_url: str = "sqlite+aiosqlite:///./data/recipes.db"
+    secret_key: str = "change-me-in-production-use-32-random-bytes"
+    access_token_expire_minutes: int = 60
+    refresh_token_expire_days: int = 30
+
+    images_dir: Path = Path("./data/images")
+    static_dir: Path = Path("./static")
+
+    admin_username: str = "admin"
+    admin_password: str = "changeme"
+
+    cors_origins: list[str] = ["http://localhost:5173"]
+    app_env: str = "production"
+
+    @property
+    def auth_disabled(self) -> bool:
+        return self.app_env == "local"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
